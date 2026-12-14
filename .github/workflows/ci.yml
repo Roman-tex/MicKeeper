@@ -22,6 +22,8 @@ jobs:
         run: xcodebuild -version && swift --version
       - name: Tests
         run: swift test
+      - name: UI smoke tests
+        run: xcodebuild test -project MicKeeper.xcodeproj -scheme MicKeeper -destination platform=macOS -derivedDataPath .build/uitests
       - name: Build and verify universal DMG
         run: ./scripts/package-dmg.sh
       - uses: actions/upload-artifact@v7

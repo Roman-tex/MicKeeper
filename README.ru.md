@@ -132,6 +132,12 @@ swift test                 # тесты логики и восстановлен
 ./scripts/package-dmg.sh   # релизная сборка, dist/MicKeeper.dmg и контрольная сумма
 ```
 
+UI smoke-тесты запускают собранное приложение, открывают его меню и завершают его. MicKeeper работает в одном экземпляре, поэтому сначала закройте установленную копию:
+
+```sh
+xcodebuild test -project MicKeeper.xcodeproj -scheme MicKeeper -destination platform=macOS
+```
+
 Скрипты собирают `arm64` и `x86_64`, проверяют подпись и архитектуры и ничего не устанавливают в систему. Окно образа (фон и расположение значков) создаёт [dmgbuild](https://github.com/dmgbuild/dmgbuild): скрипт ставит его фиксированной версии в `.build/`, он нужен только для упаковки, а не приложению. Тег `v*` запускает сборку DMG в GitHub Actions и прикладывает его к черновику релиза.
 
 Устройство кода описано в [английском README](README.md#architecture), проверки — в [docs/TESTING.md](docs/TESTING.md).

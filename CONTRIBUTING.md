@@ -25,6 +25,7 @@ Requirements: macOS 15 or later and Xcode 27 or later.
 swift test                 # policy and recovery tests
 ./scripts/build.sh Debug   # universal debug build
 ./scripts/package-dmg.sh   # release build and disk image
+xcodebuild test -project MicKeeper.xcodeproj -scheme MicKeeper -destination platform=macOS   # UI smoke tests
 ```
 
 You can also open `MicKeeper.xcodeproj` and run the **MicKeeper** scheme. No developer account is needed.
@@ -49,7 +50,7 @@ The interface is translated into English, Russian, Ukrainian, German, Spanish an
 
 - Keep each pull request focused on one change.
 - Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org) style used in the history (`fix(app): …`, `feat(core): …`, `docs: …`), with a body that explains why.
-- Make sure `swift test` and `./scripts/build.sh Debug` pass; CI runs both and builds the disk image.
+- Make sure `swift test`, the UI smoke tests and `./scripts/build.sh Debug` pass; CI runs them and builds the disk image.
 - For user-visible changes, update `CHANGELOG.md` and, if needed, the README in both languages.
 
 By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE).

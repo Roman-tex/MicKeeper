@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Tests
         run: swift test
+      - name: UI smoke tests
+        run: xcodebuild test -project MicKeeper.xcodeproj -scheme MicKeeper -destination platform=macOS -derivedDataPath .build/uitests
       - name: Build universal DMG
         run: ./scripts/package-dmg.sh
       - name: Check tag matches app version

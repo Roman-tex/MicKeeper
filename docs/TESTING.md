@@ -25,12 +25,16 @@ This file separates automated evidence from hardware checks. Support is targeted
 
 The tests simulate external audio operations; passing them does not prove the behavior of every driver or OS release.
 
+## UI smoke tests
+
+`MicKeeperUITests` launches the built app with XCUITest and checks that the status item appears with the accessibility value "Holding disabled", that its menu offers holding, launch at login, About and Quit, that About opens its window, and that Quit ends the process. Launch arguments override the user's defaults for the run (holding off, English, no update check), so the tests never change the system input or the saved settings.
+
 ## Build checks
 
 - Swift 6 mode; deployment target macOS 15.0.
 - Debug build and launch on the development Mac.
 - Universal Release build, strict signature verification and read-only DMG inspection are recorded in the local review result after packaging.
-- GitHub Actions runs the tests and builds the DMG on every push to `main`; a `v*` tag builds a draft release.
+- GitHub Actions runs the unit and UI smoke tests and builds the DMG on every push to `main`; a `v*` tag runs the same checks and builds a draft release.
 
 ## Manual acceptance checklist
 
@@ -61,6 +65,7 @@ Record the OS version, hardware and outcome when each check is performed.
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 swift test
+xcodebuild test -project MicKeeper.xcodeproj -scheme MicKeeper -destination platform=macOS
 ./scripts/package-dmg.sh
 codesign --verify --deep --strict .build/xcode/Build/Products/Release/MicKeeper.app
 lipo -archs .build/xcode/Build/Products/Release/MicKeeper.app/Contents/MacOS/MicKeeper
