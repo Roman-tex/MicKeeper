@@ -147,7 +147,7 @@ UI smoke tests launch the built app, open its menu and quit it. Only one copy of
 xcodebuild test -project MicKeeper.xcodeproj -scheme MicKeeper -destination platform=macOS
 ```
 
-The scripts build `arm64` and `x86_64`, verify the signature and architectures, and never install anything. The disk image window (background and icon layout) is produced by [dmgbuild](https://github.com/dmgbuild/dmgbuild), which the script installs at a pinned version into `.build/`; it is needed only for packaging, not by the app. A pushed `v*` tag builds the DMG on GitHub Actions and attaches it to a draft release.
+The scripts build `arm64` and `x86_64`, verify the signature and architectures, and never install anything. The disk image window (background and icon layout) is produced by [dmgbuild](https://github.com/dmgbuild/dmgbuild), which the script installs at hash-pinned versions into `.build/`; it is needed only for packaging, not by the app. Packaging needs Python 3.11 or later; the Python bundled with macOS is older, so point `PYTHON` at a newer one, for example `PYTHON="$(uv python find '>=3.11')" ./scripts/package-dmg.sh`. A pushed `v*` tag builds the DMG on GitHub Actions and attaches it to a draft release.
 
 ## Architecture
 

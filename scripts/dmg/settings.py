@@ -5,8 +5,7 @@ import os.path
 app = defines["app"]  # noqa: F821 (provided by dmgbuild)
 app_name = os.path.basename(app)
 
-# Built writable so package-dmg.sh can adjust .DS_Store before compressing it.
-format = "UDRW"
+format = "ULFO"
 filesystem = "HFS+"
 files = [app]
 symlinks = {"Applications": "/Applications"}

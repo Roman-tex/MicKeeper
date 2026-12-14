@@ -19,7 +19,7 @@ Fixes, reliability improvements, accessibility and translations are welcome. For
 
 ## Development
 
-Requirements: macOS 15 or later and Xcode 27 or later.
+Requirements: macOS 15 or later and Xcode 27 or later; packaging the DMG also needs Python 3.11 or later (set `PYTHON` if `python3` is older).
 
 ```sh
 swift test                 # policy and recovery tests
