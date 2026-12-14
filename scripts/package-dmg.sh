@@ -8,14 +8,14 @@ version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app_
 
 # dmgbuild writes the Finder window layout without scripting Finder, so the
 # result is identical locally and on headless CI. It is a build-time tool only,
-# installed into a private virtual environment at a pinned version.
-dmgbuild_version="1.6.5"
+# installed into a private virtual environment from hash-pinned requirements.
+requirements="$project_dir/scripts/dmg/requirements.txt"
 venv="$project_dir/.build/dmgbuild-venv"
-if ! "$venv/bin/dmgbuild" --help >/dev/null 2>&1 \
-    || [[ "$("$venv/bin/python" -m pip show dmgbuild 2>/dev/null | awk '/^Version:/ {print $2}')" != "$dmgbuild_version" ]]; then
+if ! "$venv/bin/dmgbuild" --help >/dev/null 2>&1 || ! cmp -s "$requirements" "$venv/requirements.txt"; then
     rm -rf "$venv"
     python3 -m venv "$venv"
-    "$venv/bin/python" -m pip install --quiet --disable-pip-version-check "dmgbuild==$dmgbuild_version"
+    "$venv/bin/python" -m pip install --quiet --disable-pip-version-check --require-hashes -r "$requirements"
+    cp "$requirements" "$venv/requirements.txt"
 fi
 
 # Window background at 1x and 2x, combined so Finder picks the Retina variant.

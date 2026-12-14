@@ -1,6 +1,7 @@
-# Keeps the GitHub Actions used by the workflows current. Old action versions
-# are retired by GitHub (for example when their Node runtime is deprecated);
-# Dependabot opens a pull request for each update so CI can verify it first.
+# Keeps the GitHub Actions and the DMG build tools current. Actions are pinned
+# to commit SHAs and the tools to hashes, so updates arrive only through these
+# pull requests, which CI verifies first. Old action versions are retired by
+# GitHub (for example when their Node runtime is deprecated).
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -12,3 +13,9 @@ updates:
     groups:
       actions:
         patterns: ['*']
+  - package-ecosystem: pip
+    directory: /scripts/dmg
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build

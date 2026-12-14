@@ -14,4 +14,6 @@ You will receive a response as soon as possible, and a fix will be released befo
 
 MicKeeper reads audio device metadata, changes the system default input and makes one network request: the update check against the GitHub releases API. Relevant reports include, for example, ways to make the update check open a page outside this repository's releases, or to make the app change settings it should not touch.
 
+The latest review of the app, build scripts, workflows and Git history is in [docs/SECURITY-AUDIT.md](docs/SECURITY-AUDIT.md).
+
 Release builds are signed ad hoc and not notarized. Verify downloads with the published SHA-256 checksum and build attestation, as described in the README.

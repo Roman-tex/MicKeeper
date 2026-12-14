@@ -14,7 +14,9 @@ jobs:
       # The app icon is an Icon Composer 27 document; older actool cannot read it.
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Tests
         run: swift test
       - name: UI smoke tests
@@ -29,7 +31,7 @@ jobs:
       # GitHub offers attestations for public repositories on free plans.
       - name: Attest build provenance
         if: ${{ !github.event.repository.private }}
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/MicKeeper.dmg
       # New tags get a draft to review and publish manually. Re-running the job
