@@ -40,6 +40,15 @@ MicKeeper sits in the menu bar and puts your microphone back as soon as somethin
 - **Private.** It never captures audio and does not request microphone, Accessibility or administrator access. No analytics.
 - **Open.** The complete source is in this repository under the MIT license.
 
+## Engineering highlights
+
+- **Swift 6 with complete concurrency checking.** State lives on the main actor; Core Audio listeners deliver on the main queue and hop onto it. Retries and delays are cancellable `Task`s rather than timers. No `@unchecked Sendable` or `nonisolated(unsafe)`.
+- **Policy separated from the system.** `KeeperController` depends on protocols for audio hardware, settings and scheduling, and takes the clock as a parameter. The app supplies Core Audio and `UserDefaults`; tests supply fakes.
+- **Deterministic edge cases.** Generation counters drop stale callbacks after a selection changes; every switch is read back to catch drivers that report success without switching; a burst limit stops fights with apps that keep changing the input.
+- **Tests at two levels.** 38 Swift Testing cases, some parameterized, cover the policy, listener lifetimes and the update parser. XCUITest smoke tests launch the built app and drive its menu without touching the system input.
+- **Release pipeline.** GitHub Actions runs both test suites, builds a universal `arm64`/`x86_64` DMG and verifies its signature and architectures. A version tag repeats the checks and prepares a release with a SHA-256 checksum and a signed build provenance attestation. Dependabot keeps the actions current.
+- **Defensive networking.** The one request goes to GitHub's releases API over an ephemeral session; the returned link is accepted only as an HTTPS release page of this repository.
+
 ## Features
 
 - Select the input device from the menu bar menu; holding is a single checkable item.
